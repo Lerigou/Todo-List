@@ -1,0 +1,50 @@
+@use "../../assets/Styles/abstracts" as *;
+
+.task_container {
+    border-radius: $radius-md;
+    width: 100%;
+    background-color: $primary-color;
+    padding: $space-2;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: $space-1;
+
+    .task_header{
+        background-color: $tertiary-color;
+        color: $on-secondary-color;
+        padding: $space-3;
+        display: flex;
+        flex-direction: column;
+        border-radius: $radius-sm;
+
+        .task_title{
+            font-family: $font-family-heading;
+        }
+
+        .task_description{
+            font-family: $font-family-base;
+            font-size: $font-size-sm;
+        }
+
+    }
+
+    .task_details{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        .task_date{
+            color: $on-primary-color;
+            font-size: 12px;
+            padding: $space-2;
+            font-family: $font-family-heading;
+            
+        }
+        
+        .task_actions{
+            display: flex;
+            flex-direction: row;
+        }
+    }
+
+}

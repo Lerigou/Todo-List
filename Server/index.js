@@ -13,7 +13,6 @@ const database = mysql.createConnection({
   database: "todolist",
 });
 
-
 database.connect((err) => {
   if (!err) {
     console.log("Conexão com o banco de dados bem sucedida");
@@ -23,10 +22,14 @@ database.connect((err) => {
   }
 });
 
+app.listen(3000, () => {
+  console.log("server started");
+});
+
 app.post("/new-task", (req, res) => {
   console.log(req.body);
-  const query = "insert into task (task_title, task_created_date) values (?, ?)";
-  database.query(query, [req.body.task, new Date()], (err, result) => {
+  const query = "insert into task (task_title, task_description, task_createdAt) values (?, ?, ?)";
+  database.query(query, [req.body.name, req.body.description, new Date()], (err, result) => {
     if (!err) {
       console.log("Tarefa adicionada com sucesso!");
     } else {
@@ -36,6 +39,16 @@ app.post("/new-task", (req, res) => {
   });
 });
 
-app.listen(5000, () => {
-  console.log("server started");
-});
+app.get('/tasks', (req, res) => {
+  const query = 'select * from task';
+  database.query(query, (err, result) => {
+    if (!err) {
+      console.log("Lista de tarefas retornada!");
+      console.log(result);
+      return res.json(result);
+    } else {
+      console.log("Erro ao retornar a lista de tarefas!");
+      console.log(err);
+    }
+  })
+})
